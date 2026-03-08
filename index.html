@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GrúaPro - Asistencia Vial 24/7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
@@ -13,7 +16,7 @@
     --gris-claro: #F5F5F5;
     --blanco: #FFFFFF;
   }
-  body { font-family: 'Segoe UI', sans-serif; color: var(--negro); background: var(--blanco); }
+  body { font-family: 'Poppins', 'Segoe UI', sans-serif; color: var(--negro); background: var(--blanco); }
 
   /* NAV */
   nav {
@@ -25,14 +28,27 @@
   .logo { font-size: 1.6rem; font-weight: 900; color: var(--amarillo); letter-spacing: -1px; }
   .logo span { color: var(--blanco); }
   nav ul { list-style: none; display: flex; gap: 32px; }
-  nav ul a { color: #ccc; text-decoration: none; font-size: 0.9rem; transition: color .2s; }
+  nav ul a {
+    color: #ccc; text-decoration: none; font-size: 0.9rem; font-weight: 600;
+    position: relative; padding: 4px 0;
+    transition: color .3s ease;
+  }
+  nav ul a::after {
+    content: '';
+    position: absolute; bottom: -2px; left: 50%; width: 0; height: 2px;
+    background: var(--amarillo);
+    transition: width .3s ease, left .3s ease;
+    border-radius: 2px;
+  }
   nav ul a:hover { color: var(--amarillo); }
+  nav ul a:hover::after { width: 100%; left: 0; }
   .nav-cta {
     background: var(--amarillo); color: var(--negro); border: none;
     padding: 10px 24px; border-radius: 6px; font-weight: 700;
-    cursor: pointer; font-size: 0.9rem; transition: opacity .2s;
+    cursor: pointer; font-size: 0.9rem;
+    transition: transform .3s ease, box-shadow .3s ease;
   }
-  .nav-cta:hover { opacity: .85; }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,168,0,0.4); }
 
   /* HERO */
   .hero {
